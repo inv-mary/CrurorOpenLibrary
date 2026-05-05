@@ -1,0 +1,34 @@
+---
+description: Python quality — PEP 8, typing, and patterns that reduce Sonar noise
+globs: "**/*.py"
+alwaysApply: false
+---
+
+# Python quality (Sonar-friendly)
+
+## Style and structure
+
+* Follow **PEP 8**; match project formatter (Black/Ruff) if configured.
+* Prefer **small functions**; use early returns to limit nesting (lowers cognitive-complexity findings).
+* Replace repeated **string literals** used in multiple places with a **named constant**.
+
+## Types and APIs
+
+* Add **type hints** to public functions and non-trivial helpers; use `from __future__ import annotations` when the project already does.
+* Avoid **mutable default arguments**; use `None` and initialize inside the function.
+
+## Exceptions and control flow
+
+* Never use **bare `except:`**; catch specific types or `Exception` only at boundaries with logging/handling.
+* Do not leave **empty `except` blocks**; log, wrap, or re-raise.
+
+## Security and I/O
+
+* Use **parameterized** queries for SQL; never interpolate untrusted input into commands or SQL.
+* Prefer **`subprocess.run([...], check=...)`** without `shell=True`; avoid `os.system` for user-influenced input.
+* No **`eval` / `exec`** on external or user-controlled strings.
+
+## Maintenance
+
+* Remove **unused imports**, variables, and **dead code**.
+* Use **`with`** for files, sockets, and locks.
